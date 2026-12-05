@@ -1,0 +1,72 @@
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px","lineColor":"#64748b"},"layout":"elk","flowchart":{"curve":"basis","nodeSpacing":35,"rankSpacing":70}}}%%
+%% نمودار موارد کاربرد (Use Case Diagram)
+%% پروژه: CloudAra — سامانه سفارش و مدیریت سرور مجازی ساعتی
+%% کنشگران اصلی: کاربر (مشتری)، مدیر سامانه، ناظر پشتیبانی
+%% کنشگران ثانویه (سامانه‌های خارجی): ارائه‌دهنده ابر، کانال پرداخت، سرویس اعلان
+flowchart LR
+
+    U1(("کاربر<br/>(مشتری)"))
+    U3(("ناظر<br/>پشتیبانی"))
+    U2(("مدیر<br/>سامانه"))
+
+    subgraph SYS["مرز سامانه CloudAra"]
+        direction TB
+        UC01(["UC-01<br/>ثبت‌نام و تأیید هویت"])
+        UC02(["UC-02<br/>ورود به حساب"])
+        UC03(["UC-03<br/>بازیابی رمز عبور"])
+        UC04(["UC-04<br/>مشاهده کاتالوگ پلن و قیمت"])
+        UC05(["UC-05<br/>ثبت سفارش سرویس"])
+        UC06(["UC-06<br/>پیگیری وضعیت آماده‌سازی"])
+        UC07(["UC-07<br/>مدیریت چرخه عمر سرویس"])
+        UC08(["UC-08<br/>شارژ کیف پول و کد تخفیف"])
+        UC09(["UC-09<br/>مشاهده صورت‌حساب و هزینه ساعتی"])
+        UC10(["UC-10<br/>ثبت و پیگیری تیکت"])
+        UC11(["UC-11<br/>درخواست افزایش سهمیه"])
+        UC12(["UC-12<br/>ارزیابی اهلیت سفارش"])
+        UC13(["UC-13<br/>مدیریت پلن و کاتالوگ"])
+        UC14(["UC-14<br/>بررسی پرداخت دستی و سهمیه"])
+        UC15(["UC-15<br/>پاسخ به تیکت و ارجاع"])
+        UC16(["UC-16<br/>گزارش و لاگ حسابرسی"])
+    end
+
+    S1["ارائه‌دهنده<br/>زیرساخت ابری"]
+    S2["کانال پرداخت"]
+    S3["سرویس اعلان"]
+
+    U1 --> UC01
+    U1 --> UC02
+    U1 --> UC03
+    U1 --> UC04
+    U1 --> UC05
+    U1 --> UC06
+    U1 --> UC07
+    U1 --> UC08
+    U1 --> UC09
+    U1 --> UC10
+    U1 --> UC11
+
+    U3 --> UC10
+    U3 --> UC15
+    U3 --> UC16
+
+    U2 --> UC13
+    U2 --> UC14
+    U2 --> UC15
+    U2 --> UC16
+
+    UC05 -.->|"«include»"| UC12
+    UC11 -.->|"«extend»"| UC05
+
+    UC01 --> S3
+    UC05 --> S1
+    UC07 --> S1
+    UC08 --> S2
+    UC09 --> S3
+
+    classDef actor fill:#eef2ff,stroke:#4f46e5,stroke-width:1.6px,color:#1e1b4b
+    classDef usecase fill:#f0fdfa,stroke:#0d9488,stroke-width:1.3px,color:#134e4a
+    classDef external fill:#fff7ed,stroke:#ea580c,stroke-width:1.4px,color:#7c2d12
+    class U1,U2,U3 actor
+    class UC01,UC02,UC03,UC04,UC05,UC06,UC07,UC08,UC09,UC10,UC11,UC12,UC13,UC14,UC15,UC16 usecase
+    class S1,S2,S3 external
+    style SYS fill:#f8fafc,stroke:#94a3b8,stroke-dasharray:6 4
